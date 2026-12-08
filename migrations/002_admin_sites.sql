@@ -1,0 +1,10 @@
+ALTER TABLE sessions ADD COLUMN scope TEXT NOT NULL DEFAULT 'viewer' CHECK(scope IN ('viewer','admin'));
+ALTER TABLE invites ADD COLUMN created INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE invites ADD COLUMN redeemed INTEGER;
+ALTER TABLE invites ADD COLUMN revoked INTEGER;
+ALTER TABLE invites ADD COLUMN token_enc TEXT;
+CREATE INDEX IF NOT EXISTS profiles_owner ON profiles(user_id);
+CREATE INDEX IF NOT EXISTS sessions_scope_expiry ON sessions(scope,expires);
+CREATE INDEX IF NOT EXISTS invites_owner_status ON invites(user_id,expires,redeemed,revoked);
+CREATE INDEX IF NOT EXISTS audit_target ON audit(target,at);
+PRAGMA user_version=2;

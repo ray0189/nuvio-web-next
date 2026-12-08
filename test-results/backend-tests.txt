@@ -1,0 +1,30 @@
+   Compiling nuvio-web v0.3.0 ([workspace])
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.03s
+     Running unittests src/main.rs (target/debug/build/nuvio-web/b9e9ccfd5e9d6c82/out/nuvio_web-b9e9ccfd5e9d6c82)
+
+running 22 tests
+test tests::artwork_resolution_and_policy ... ok
+test tests::bounded_upstream_response_and_manifest_validation ... ok
+test tests::auth_rate_limit ... ok
+test tests::direct_playback_allowlist_and_server_only_headers ... ok
+test tests::legacy_migration_preserves_configuration_profiles_and_sessions ... ok
+test tests::artwork_cache_raster_validation_and_burst_loading ... ok
+test tests::complete_mock_provider_flow_cache_dedup_hot_swap_and_relay ... ok
+test tests::multiuser_and_profile_isolation_persistence ... ok
+test tests::concurrent_administrator_changes_preserve_an_active_administrator ... ok
+test tests::manifest_privacy_tickets_and_live_changes ... ok
+test tests::origin_checks_and_secure_cookie ... ok
+test tests::invitations_one_use_revocation_and_suspension ... ok
+test tests::playback_monitoring_and_validation ... ok
+test tests::invitation_status_edit_reset_and_profile_lifecycle ... ok
+test tests::ssrf_and_crypto ... ok
+test tests::backup_reencrypts_manifest_for_new_master_key ... ok
+test tests::simultaneous_setup_has_one_administrator ... ok
+test tests::setup_once_cookie_flags_and_csrf ... ok
+test tests::promotion_revokes_unredeemed_invites ... ok
+test tests::separate_host_entries_cookie_scope_and_csrf ... ok
+test tests::session_expiry_revocation_password_change ... ok
+test tests::backup_restore_atomic_and_portable ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.70s
+

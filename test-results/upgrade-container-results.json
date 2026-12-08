@@ -1,0 +1,59 @@
+{
+  "result": "PASS",
+  "platform": "linux/arm64",
+  "old_image": "sha256:e7f2f8156acbab3744a1906c166650b6a4a5c9412abb305aa31eb726e6e2cb2b",
+  "new_image": "sha256:58b3d34a818d3a37ba041d9f999906ceb34c5df2eb93c03958d5b33a7a96c91d",
+  "constraints": {
+    "cpus": 2,
+    "memory_mib": 512,
+    "uid": 10001
+  },
+  "checks": [
+    "real 0.2 image and pre-upgrade database",
+    "0.3 additive migration on the SAME volume and master key",
+    "legacy administrator credentials",
+    "legacy viewer session and profile state",
+    "watchlist/preferences/progress preserved",
+    "legacy invitation redeemed and retained in history",
+    "host separation",
+    "240 authenticated requests at concurrency 16",
+    "restart persistence",
+    "full database snapshot + legacy image rollback"
+  ],
+  "requests": 240,
+  "elapsed_seconds": 0.135,
+  "requests_per_second": 1778.6,
+  "old_idle": {
+    "BlockIO": "4.58MB / 238kB",
+    "CPUPerc": "0.00%",
+    "Container": "nuvio-upgrade-f5c9ce0f",
+    "ID": "c686cc8d5354",
+    "MemPerc": "5.30%",
+    "MemUsage": "27.12MiB / 512MiB",
+    "Name": "nuvio-upgrade-f5c9ce0f",
+    "NetIO": "4.57kB / 4.61kB",
+    "PIDs": "6"
+  },
+  "new_idle": {
+    "BlockIO": "0B / 0B",
+    "CPUPerc": "0.00%",
+    "Container": "nuvio-upgrade-f5c9ce0f",
+    "ID": "23d2edbac66f",
+    "MemPerc": "4.36%",
+    "MemUsage": "22.3MiB / 512MiB",
+    "Name": "nuvio-upgrade-f5c9ce0f",
+    "NetIO": "4.92kB / 7.48kB",
+    "PIDs": "6"
+  },
+  "new_post_load": {
+    "BlockIO": "0B / 0B",
+    "CPUPerc": "0.00%",
+    "Container": "nuvio-upgrade-f5c9ce0f",
+    "ID": "23d2edbac66f",
+    "MemPerc": "4.64%",
+    "MemUsage": "23.75MiB / 512MiB",
+    "Name": "nuvio-upgrade-f5c9ce0f",
+    "NetIO": "153kB / 264kB",
+    "PIDs": "8"
+  }
+}

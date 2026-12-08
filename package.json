@@ -1,0 +1,14 @@
+{
+  "name": "nuvio-web-next",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "npm run vendor && cargo build --locked && node tests/upgrade-browser.mjs",
+    "start": "cargo run --release",
+    "vendor": "node ops/fetch-libmedia.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0"
+  }
+}

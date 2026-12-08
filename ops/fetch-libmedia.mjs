@@ -1,0 +1,17 @@
+// Reproducible, checksum-verified upstream dependencies. No NAS secrets are used.
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+const project=path.resolve(import.meta.dirname,'..'),licenseDir=path.join(project,'third_party/libmedia'),manifest=JSON.parse(await readFile(path.join(licenseDir,'manifest.json'),'utf8')),target=path.resolve(process.argv[2]||path.join(project,'vendor/libmedia'));
+const hash=b=>createHash('sha256').update(b).digest('hex');
+async function get(url,max){const response=await fetch(url,{signal:AbortSignal.timeout(45000),redirect:'error'});if(!response.ok)throw Error(`Dependency download failed (${response.status})`);const reader=response.body.getReader(),chunks=[];let size=0;for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();throw Error('Dependency exceeds size limit');}chunks.push(value);}return Buffer.concat(chunks);}
+await mkdir(target,{recursive:true});const missing=[];
+for(const [file,expected]of Object.entries(manifest.files)){try{if(hash(await readFile(path.join(target,file)))===expected)continue;}catch{}missing.push(file);}
+const npmFiles=missing.filter(f=>f.endsWith('.js')&&f!=='cheap-polyfill.js');
+if(npmFiles.length){const tar=gunzipSync(await get('https://registry.npmjs.org/@libmedia/avplayer/-/avplayer-1.4.0.tgz',8*1024*1024),{maxOutputLength:16*1024*1024});let offset=0;while(offset+512<=tar.length){const header=tar.subarray(offset,offset+512),name=header.subarray(0,100).toString().replace(/\0.*$/s,''),size=parseInt(header.subarray(124,136).toString().replace(/\0.*$/s,'').trim()||'0',8);offset+=512;if(!Number.isFinite(size)||size<0||offset+size>tar.length)throw Error('Invalid dependency tarball');const filename=name.startsWith('package/dist/umd/')?name.slice('package/dist/umd/'.length):null;if(filename&&npmFiles.includes(filename)){const bytes=tar.subarray(offset,offset+size);if(hash(bytes)!==manifest.files[filename])throw Error('AVPlayer checksum mismatch');await writeFile(path.join(target,filename),bytes);}offset+=Math.ceil(size/512)*512;}}
+const remote=missing.filter(f=>!npmFiles.includes(f));let cursor=0;
+await Promise.all(Array.from({length:4},async()=>{while(cursor<remote.length){const file=remote[cursor++];if(file==='COPYING.LGPLv3'){await writeFile(path.join(target,file),await readFile(path.join(licenseDir,file)));continue;}if(!/^(?:decode\/|resample\/|stretchpitch\/)?[a-zA-Z0-9_.-]+$/.test(file))throw Error('Unsafe dependency path');const url=`https://raw.githubusercontent.com/zhaohappy/libmedia/${manifest.source_commit}/dist/${file}`;const bytes=await get(url,8*1024*1024);if(hash(bytes)!==manifest.files[file])throw Error(`Codec checksum mismatch: ${file}`);await mkdir(path.dirname(path.join(target,file)),{recursive:true});await writeFile(path.join(target,file),bytes);}}));
+for(const [file,expected]of Object.entries(manifest.files)){if(hash(await readFile(path.join(target,file)))!==expected)throw Error(`Missing or mismatched artifact: ${file}`);}
+for(const name of ['COPYING.GPLv3','NOTICE.txt','manifest.json'])await writeFile(path.join(target,name),await readFile(path.join(licenseDir,name)));
+console.log(`Verified Libmedia ${manifest.version}: ${Object.keys(manifest.files).length} upstream assets. No encoders or server decoding runtime.`);

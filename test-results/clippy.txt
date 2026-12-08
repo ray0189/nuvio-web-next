@@ -1,0 +1,2 @@
+    Checking nuvio-web v0.3.0 ([workspace])
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.88s

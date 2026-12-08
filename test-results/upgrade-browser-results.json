@@ -1,0 +1,127 @@
+[
+  {
+    "browser": "Chromium",
+    "result": "PASS",
+    "checks": [
+      "separate sites",
+      "viewer and admin login",
+      "profile picker",
+      "poster fallback",
+      "title deep-link refresh",
+      "watchlist",
+      "native playback, subtitles and seek",
+      "server resume",
+      "collection navigation",
+      "episode selection",
+      "search refresh",
+      "personal preferences",
+      "dedicated admin tables",
+      "admin user create/delete with cancel and confirm"
+    ]
+  },
+  {
+    "browser": "Firefox",
+    "result": "PASS",
+    "checks": [
+      "separate sites",
+      "viewer and admin login",
+      "profile picker",
+      "poster fallback",
+      "title deep-link refresh",
+      "watchlist",
+      "native playback, subtitles and seek",
+      "server resume",
+      "collection navigation",
+      "episode selection",
+      "search refresh",
+      "personal preferences",
+      "dedicated admin tables",
+      "admin user create/delete with cancel and confirm"
+    ]
+  },
+  {
+    "browser": "WebKit",
+    "result": "PASS",
+    "checks": [
+      "separate sites",
+      "viewer and admin login",
+      "profile picker",
+      "poster fallback",
+      "title deep-link refresh",
+      "watchlist",
+      "native playback, subtitles and seek",
+      "server resume",
+      "collection navigation",
+      "episode selection",
+      "search refresh",
+      "personal preferences",
+      "dedicated admin tables",
+      "admin user create/delete with cancel and confirm"
+    ]
+  },
+  {
+    "browser": "WebKit-mobile",
+    "result": "PASS",
+    "checks": [
+      "separate sites",
+      "viewer and admin login",
+      "profile picker",
+      "poster fallback",
+      "title deep-link refresh",
+      "watchlist",
+      "native playback, subtitles and seek",
+      "server resume",
+      "collection navigation",
+      "episode selection",
+      "search refresh",
+      "personal preferences",
+      "dedicated admin tables",
+      "admin user create/delete with cancel and confirm"
+    ]
+  },
+  {
+    "browser": "Chromium",
+    "check": "Real MPEG-2/AC3 Matroska decoding via Libmedia/WASM; audio/video frames, subtitles, A/V sync, seek, speed and cleanup",
+    "result": "PASS",
+    "diagnostics": {
+      "videoFrames": 9,
+      "audioFrames": 30,
+      "mode": "Libmedia · WebCodecs preferred / on-demand WASM",
+      "time": 4,
+      "duration": 10.006,
+      "canvas": true,
+      "sourceUnchanged": true,
+      "avDriftMs": 194
+    }
+  },
+  {
+    "browser": "Firefox",
+    "check": "Real MPEG-2/AC3 Matroska decoding via Libmedia/WASM; audio/video frames, subtitles, A/V sync, seek, speed and cleanup",
+    "result": "PASS",
+    "diagnostics": {
+      "videoFrames": 7,
+      "audioFrames": 27,
+      "mode": "Libmedia · WebCodecs preferred / on-demand WASM",
+      "time": 4,
+      "duration": 10.006,
+      "canvas": true,
+      "sourceUnchanged": true,
+      "avDriftMs": 256
+    }
+  },
+  {
+    "browser": "WebKit",
+    "check": "Real MPEG-2/AC3 Matroska decoding via Libmedia/WASM; audio/video frames, subtitles, A/V sync, seek, speed and cleanup",
+    "result": "PASS",
+    "diagnostics": {
+      "videoFrames": 11,
+      "audioFrames": 30,
+      "mode": "Libmedia · WebCodecs preferred / on-demand WASM",
+      "time": 4,
+      "duration": 10.006,
+      "canvas": true,
+      "sourceUnchanged": true,
+      "avDriftMs": 28
+    }
+  }
+]

@@ -1,0 +1,16 @@
+
+> test
+> node --test tests/*.test.mjs
+
+✔ original Stremio path encoding preserves token query (0.65075ms)
+✔ original progress thresholds and completion (0.0755ms)
+✔ manifest identity validation (0.160334ms)
+✔ frontend contains no old manifest or browser persistence (2.877208ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.249334

@@ -1,0 +1,12 @@
+/target/
+/node_modules/
+/data/
+.env
+/test-results/
+__pycache__/
+*.pyc
+/work/
+
+.DS_Store
+
+/vendor/libmedia/
