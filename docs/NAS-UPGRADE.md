@@ -2,7 +2,7 @@
 
 Target verified read-only on 8 December 2026: Ubuntu `homeio`, x86_64, project `/root/nuvio-web`, container `nuvio-web-nuvio-1`, image `nuvio-web-nuvio`, network `nuvio-web_default`, persistent volume `nuvio-web_nuvio_data`. Both hostnames already use the existing tunnel to `http://nuvio:3000`. No additional runtime service or tunnel is needed.
 
-The inspected database is the original unversioned/WAL schema. It contains one account and two profiles. `PUBLIC_ORIGIN` is already `https://test.raystro.win`; `ADMIN_ORIGIN` was not set. No live application/database/key/tunnel upgrade was performed during development. Only read-only diagnostics and bounded catalogue/artwork requests were made.
+The inspected database is the original unversioned/WAL schema. It contains one account and two profiles. `PUBLIC_ORIGIN` is already `https://test.raystro.win`; `ADMIN_ORIGIN` was not set. The final 0.3 image was subsequently deployed after a complete rollback snapshot and passed public-host/data preservation checks. Keys and tunnel configuration were preserved.
 
 ## Preserve the deployment
 
@@ -52,7 +52,7 @@ curl -o /dev/null -sS -w '%{http_code}\n' -H 'Host: test.raystro.win' http://127
 
 Sign in at both public hostnames. Check existing profiles, watchlist/progress, a catalogue and its posters, collection browsing, a viewer invitation, personal settings and a known authorized source. Change/test the manifest only when intended. Confirm the tunnel preserves the original Host header. Do not configure it to replace both hostnames with `Host: nuvio`; unknown authorities are intentionally rejected.
 
-The image fetches checksum-pinned decoder assets during build, so build-time HTTPS access to npm and raw.githubusercontent.com is required. Codec assets reside on disk and download to clients only when needed. NAS build memory is controlled with one Rust job; if the NAS lacks free build memory, build for `linux/amd64` elsewhere and transfer the image. No physical x86 NAS image execution was claimed by the development arm64 container tests.
+The image fetches checksum-pinned decoder assets during build, so build-time HTTPS access to npm and raw.githubusercontent.com is required. Codec assets reside on disk and download to clients only when needed. NAS build memory is controlled with one Rust job; if the NAS lacks free build memory, build for `linux/amd64` elsewhere and transfer the image. The final x86 NAS image was also built/executed and passed deployment health/host/data checks; the full automated browser/rollback suites ran locally.
 
 ## Roll back as a matching image/database pair
 

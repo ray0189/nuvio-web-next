@@ -1,6 +1,6 @@
 # Known limitations and verification boundaries
 
-- The live NAS was inspected, not upgraded. Post-deployment browser traces and artwork verification still need to be collected after applying the new image.
+- The live NAS was upgraded and public-host/data preservation checks passed. Authenticated post-deployment artwork traces and physical-device/live-video verification remain to be collected.
 - Native H.264/AAC and generated MPEG-2/AC3 Matroska software decoding are tested. The full advertised codec list, HDR/Dolby Vision, passthrough/surround audio, hardware acceleration, thermal/battery behavior and physical iOS/iPadOS/Android/Brave/Safari are not certified by headless Playwright.
 - Hardware preference does not prove hardware execution. AVPlayer can try browser software WebCodecs before WASM. High-resolution software decoding can use substantial client CPU/RAM. There is no automatic quality downgrade to hide that cost.
 - Direct AVPlayer playback needs provider CORS and byte-range support. Account/IP-bound URLs, cookies, DRM or cross-origin credential requirements can prevent compatibility. Private URL/header protection takes precedence over convenience. No arbitrary direct-to-relay fallback is added.
@@ -11,4 +11,4 @@
 - Profile synchronization refreshes on navigation/focus and periodically saves progress; it is not a push/offline synchronization system. Concurrent whole-watchlist replacements remain last-writer-wins; independent profile fields/progress merge transactionally.
 - Portable backups are capped at 6 MiB plaintext and omit sessions/invites; restoration revokes them. Exact full-data rollback uses the offline volume/image/environment snapshot. Profile deletion permanently removes that profile's data after confirmation; the last profile is protected.
 - Libmedia/codec binaries are fetched with pinned hashes at build time. Framework source and licensing notices are provided, but exact C/compiler provenance of upstream prebuilt WASM is not independently audited. Review GPL/LGPL corresponding-source obligations before redistributing built assets/images. The public source repository itself excludes those generated binaries.
-- Local Docker tests ran on Linux arm64 under 2-vCPU/512-MiB limits. The NAS is x86_64; physical NAS execution of the new image, long high-bitrate streaming, production tunnel limits and sustained adversarial load were not certified.
+- Local Docker tests ran on Linux arm64 under 2-vCPU/512-MiB limits. The x86_64 NAS also built/executed the final image and passed deployment checks. Long high-bitrate streaming, production tunnel capacity and sustained adversarial load remain unverified.

@@ -13,6 +13,13 @@ if 'ADMIN_ORIGIN' not in keys:
 p.chmod(0o600)
 PY
 docker compose build --build-arg BUILD_JOBS=1 nuvio
+# Legacy/root images can leave a root-owned data directory. The new runtime is UID 10001.
+volume=${NUVIO_VOLUME:-nuvio-web_nuvio_data}
+[ "$volume" = nuvio-web_nuvio_data ] || { echo 'Unexpected data volume'; exit 1; }
+mount=$(docker volume inspect --format '{{.Mountpoint}}' "$volume")
+[ -d "$mount" ] && [ "$mount" != / ] || exit 1
+docker stop "${NUVIO_CONTAINER:-nuvio-web-nuvio-1}" >/dev/null
+chown -R 10001:10001 "$mount"
 docker compose up -d --no-deps nuvio
 docker compose ps
 printf 'Verify both hostnames. If verification fails: sudo sh ops/rollback.sh %s\n' "$backup"
